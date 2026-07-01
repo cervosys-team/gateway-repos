@@ -16,15 +16,43 @@ import ParticleBackground from './components/ParticleBackground';
 export default function App() {
   const [gatewaySelected, setGatewaySelected] = useState<null | 'interngo' | 'nexalearn' | 'ruanglab' | 'papergo'>(null);
 
+  // Reset gateway loading state on ANY form of returning to this page
   useEffect(() => {
-    const handlePageShow = (event: PageTransitionEvent) => {
-      if (event.persisted) {
+    // Always reset on mount (covers full page reload / re-render)
+    setGatewaySelected(null);
+
+    // Handle browser back/forward via bfcache or regular navigation
+    const handlePageShow = () => {
+      setGatewaySelected(null);
+    };
+
+    // Handle tab becoming visible again (e.g. user switches back from another tab)
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
         setGatewaySelected(null);
       }
     };
+
+    // Handle browser history navigation (back/forward buttons)
+    const handlePopState = () => {
+      setGatewaySelected(null);
+    };
+
+    // Handle window regaining focus
+    const handleFocus = () => {
+      setGatewaySelected(null);
+    };
+
     window.addEventListener('pageshow', handlePageShow);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('focus', handleFocus);
+
     return () => {
       window.removeEventListener('pageshow', handlePageShow);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('focus', handleFocus);
     };
   }, []);
 
@@ -42,6 +70,11 @@ export default function App() {
     setTimeout(() => {
       window.location.href = url;
     }, 850);
+
+    // Safety timeout: reset loading state if redirect fails or user stays on page
+    setTimeout(() => {
+      setGatewaySelected(null);
+    }, 5000);
   };
 
   return (
