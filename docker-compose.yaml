@@ -1,0 +1,13 @@
+---
+services:
+  app:
+    image: dzaky8/gateway-ceunah:1
+    restart: unless-stopped
+    ports:
+      - 8083:80
+    volumes:
+     - itulah_test:/usr/share/nging/html
+
+volumes:
+   itulah_test:
+

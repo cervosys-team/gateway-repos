@@ -1,0 +1,6 @@
+{
+  "name": "CervoSys Portal",
+  "description": "An elegant premium landing page and gateway to the Interngo internship management and NexaLearn e-learning platforms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
